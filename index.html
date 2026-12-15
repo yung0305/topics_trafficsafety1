@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>過馬路小達人</title>
+<meta name="claude:search" content="過馬路安全的互動教材網頁，教「停、看、轉、揮、動」五口訣。先看小雨過馬路的動畫影片，再點卡片學口訣，接著做是非題、選擇題、分類拖曳、連連看等闖關遊戲，也能列印作業單。畫面是溫暖米色底、圓角卡片與大字，適合特教與低年級學生。">
+<style>
+:root{--theme:#3FA796;--ink:#283347;--bg:#F6EBDA;--card:#fff;--ok:#3FA796;--no:#D8463A;--warn:#EFAA32;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif}
+button{font-family:inherit;cursor:pointer}
+.kai{font-family:'TW-Kai','BiauKai','DFKai-SB','標楷體','Kaiti TC','Noto Serif TC',serif}
+header{background:var(--theme);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:5px solid var(--ink)}
+header h1{margin:0;font-size:calc(30px*var(--fs));flex:1;min-width:200px}
+header .stars{font-size:26px;background:#fff;color:var(--ink);border-radius:30px;padding:4px 16px;border:3px solid var(--ink)}
+.hbtn{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-size:18px;font-weight:700}
+nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#fff8ee;border-bottom:3px solid #e8d6bc}
+nav button{flex:none;border:3px solid var(--ink);background:#fff;border-radius:40px;padding:10px 18px;font-size:calc(19px*var(--fs));font-weight:700;color:var(--ink)}
+nav button.on{background:var(--warn)}
+nav button.done::after{content:' ⭐'}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 80px}
+.sec{display:none}.sec.on{display:block;animation:fin .3s}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h2{font-size:calc(30px*var(--fs));margin:6px 0 4px;display:flex;align-items:center;gap:10px}
+.hint{font-size:calc(19px*var(--fs));opacity:.75;margin:0 0 14px}
+.say{border:3px solid var(--ink);background:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;flex:none}
+.pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px;display:block}
+.emo{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:90px;background:#fff;border-radius:14px}
+/* 學一學 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.lcard{background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:12px;position:relative;cursor:pointer;transition:transform .15s}
+.lcard:active{transform:scale(.97)}
+.lcard .txt{font-size:calc(24px*var(--fs));font-weight:900;margin:10px 4px 4px;line-height:1.35}
+.lcard .tip{font-size:calc(19px*var(--fs));background:#FFF4D6;border-radius:12px;padding:8px 10px;margin-top:8px;display:none}
+.lcard.open .tip{display:block}
+.tag{position:absolute;top:-14px;right:-10px;font-size:40px;filter:drop-shadow(0 2px 0 var(--ink))}
+/* 題目 */
+.q{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:16px;margin-bottom:18px}
+.qhead{display:flex;gap:12px;align-items:center;font-size:calc(26px*var(--fs));font-weight:900;margin-bottom:10px}
+.qbody{display:grid;grid-template-columns:minmax(160px,320px) 1fr;gap:16px;align-items:center}
+@media(max-width:640px){.qbody{grid-template-columns:1fr}}
+.opts{display:grid;gap:12px}
+.opt{border:4px solid var(--ink);background:#fff;border-radius:18px;padding:16px;font-size:calc(24px*var(--fs));font-weight:900;color:var(--ink);text-align:left;display:flex;gap:12px;align-items:center}
+.opt .n{background:var(--ink);color:#fff;border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:20px}
+.opt.right{background:#D6F2E6;border-color:var(--ok)}
+.opt.wrong{animation:shake .4s;background:#FBE0DC}
+.tf{display:flex;gap:16px}.tf .opt{flex:1;justify-content:center;font-size:54px;padding:10px}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.feedback{font-size:calc(22px*var(--fs));font-weight:900;min-height:32px;margin-top:8px}
+/* 分類拖曳 */
+.pool{display:flex;flex-wrap:wrap;gap:12px;min-height:150px;padding:12px;border:3px dashed #c9b597;border-radius:20px;background:#fffaf2;margin-bottom:16px}
+.chip{width:170px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px;touch-action:none;user-select:none;cursor:grab;text-align:center}
+.chip .pic,.chip .emo{aspect-ratio:4/3}.chip .emo{font-size:56px}
+.chip .ct{font-size:calc(18px*var(--fs));font-weight:900;margin-top:6px;line-height:1.3}
+.chip.sel{outline:6px solid var(--warn)}
+.chip.drag{position:fixed;z-index:50;pointer-events:none;transform:rotate(-4deg) scale(1.05);box-shadow:0 10px 20px #0004}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bin{border:5px solid var(--ink);border-radius:24px;min-height:230px;padding:10px;background:#fff}
+.bin h3{margin:0 0 8px;font-size:calc(28px*var(--fs));text-align:center;color:#fff;border-radius:14px;padding:6px}
+.bin .in{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bin .in .chip{width:130px;cursor:default}.bin .in .chip .ct{font-size:15px}
+.bin.over{transform:scale(1.02);box-shadow:0 0 0 6px var(--warn)}
+/* 連連看 */
+.match{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;gap:0}
+.mcol{display:flex;flex-direction:column;gap:14px}
+.mitem{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px;display:flex;align-items:center;gap:10px;min-height:96px;touch-action:none;user-select:none;cursor:pointer;position:relative}
+.mitem .pic,.mitem .emo{width:120px;flex:none}.mitem .emo{font-size:54px}
+.mitem .mt{font-size:calc(21px*var(--fs));font-weight:900;line-height:1.3}
+.mitem .dot{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.mcol.L .dot{right:-18px}.mcol.R .dot{left:-18px}
+.mitem.sel{outline:6px solid var(--warn)}.mitem.ok{border-color:var(--ok);background:#E7F7EF}
+.mitem.bad{animation:shake .4s}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* 放到正確位置 */
+.place{display:grid;grid-template-columns:1fr 220px;gap:14px}
+@media(max-width:760px){.place{grid-template-columns:1fr}}
+.stage{position:relative;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.stage img{width:100%;display:block}
+.zone{position:absolute;border:4px dashed var(--ink);border-radius:14px;background:#ffffff88;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+.zone.over{background:#FFE9B0cc}.zone.filled{border-style:solid;border-color:var(--ok);background:#E7F7EFdd}
+.tokens{display:flex;flex-direction:column;gap:10px}
+.tokens .chip{width:100%}
+/* 完成 */
+.done-box{text-align:center;padding:30px}
+.big{font-size:80px}
+.next{display:block;margin:18px auto 0;border:4px solid var(--ink);background:var(--warn);font-size:24px;font-weight:900;border-radius:40px;padding:12px 30px;color:var(--ink)}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);font-size:110px;z-index:80;transition:transform .25s;pointer-events:none}
+.toast.show{transform:translate(-50%,-50%) scale(1)}
+.confetti{position:fixed;top:-20px;width:14px;height:20px;z-index:70;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+video{width:100%;border:4px solid var(--ink);border-radius:20px;background:#000}
+/* 作業單 */
+#wsPanel{display:none}#wsPanel.on{display:block}
+.wsctl{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;font-size:18px;font-weight:700}
+.wsctl label{display:flex;gap:6px;align-items:center}
+.wsctl input[type=checkbox]{width:22px;height:22px}
+.wsctl select{font-size:18px;padding:4px}
+#wsOut{margin-top:16px}
+.sheet{background:#fff;width:210mm;min-height:297mm;margin:0 auto 18px;padding:14mm 14mm;box-shadow:0 4px 14px #0002;color:#111;position:relative}
+.sheet h1{font-size:26pt;margin:0 0 4mm;text-align:center}
+.sheet .who{display:flex;justify-content:space-between;font-size:15pt;border-bottom:2px solid #111;padding-bottom:3mm;margin-bottom:5mm}
+.sheet h3{break-after:avoid;font-size:17pt;margin:5mm 0 3mm;background:#eee;border-radius:3mm;padding:1.5mm 3mm;display:flex;gap:3mm;align-items:center}
+.sheet .ans{color:#D8463A;font-weight:900}
+.sheet .key{position:absolute;top:8mm;right:12mm;border:2px solid #D8463A;color:#D8463A;font-weight:900;padding:1mm 4mm;border-radius:2mm}
+.wq{display:grid;grid-template-columns:30mm 1fr;gap:4mm;align-items:center;margin-bottom:3mm;break-inside:avoid}
+.wq img,.wq .emo{width:30mm;height:22mm;object-fit:contain;border:1.5px solid #999;border-radius:2mm;font-size:46px;background:#fff}
+.wtxt{font-size:calc(17pt*var(--wfs,1));line-height:1.5}
+.wopts{display:flex;gap:8mm;flex-wrap:wrap;margin-top:1mm}
+.wopts span{font-size:calc(16pt*var(--wfs,1))}
+.circ{display:inline-block;border:2px solid transparent;border-radius:50%;padding:0 2mm}
+.sheet .circ.ans{border-color:#D8463A}
+.wsort{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.wsort .it{border:1.5px solid #999;border-radius:2mm;padding:2mm;text-align:center;break-inside:avoid}
+.wsort .it img,.wsort .it .emo{width:100%;height:20mm;object-fit:contain;font-size:40px}
+.wsort .it .num{font-weight:900;font-size:15pt}
+.wbins{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;margin-top:4mm}
+.wbins div{border:2.5px solid #111;border-radius:3mm;min-height:26mm;padding:2mm;font-size:16pt}
+.wbins b{display:block;margin-bottom:2mm}
+.wmatch{display:grid;grid-template-columns:1fr 30mm 1fr;align-items:center;row-gap:4mm}
+.wmatch .l,.wmatch .r{display:flex;align-items:center;gap:3mm;font-size:calc(16pt*var(--wfs,1));break-inside:avoid}
+.wmatch .r{justify-content:flex-start}
+.wmatch .l{justify-content:flex-end}
+.wmatch img,.wmatch .emo{width:28mm;height:21mm;object-fit:contain;border:1.5px solid #999;border-radius:2mm;font-size:40px}
+.wmatch .d{width:4mm;height:4mm;border-radius:50%;background:#111;flex:none}
+.wplace{position:relative;border:1.5px solid #999;width:140mm;margin:0 auto;break-inside:avoid}
+.wplace img{width:100%;display:block}
+.wplace .z{position:absolute;border:2px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16pt;font-weight:900}
+.wtok{display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:3mm;font-size:15pt}
+.wline{border-bottom:1.5px solid #333;display:inline-block;min-width:30mm}
+@media print{
+  html,body{background:#fff!important}
+  header,nav,main>.sec,.wsctl,.noprint,.confetti,.toast{display:none!important}
+  #wsPanel{display:block!important}
+  .sheet{box-shadow:none;margin:0;page-break-after:always;width:auto;min-height:auto}
+  @page{size:A4;margin:0}
+}
+</style></head>
+<body>
+<header><h1 id="ttl"></h1><span class="stars">⭐ <b id="starN">0</b></span>
+<button class="hbtn" id="fsBtn" title="字變大">字 A+</button>
+<button class="hbtn" id="voiceBtn">🔊 自動唸：開</button>
+<button class="hbtn" id="wsBtn">🖨 作業單</button></header>
+<nav id="nav"></nav>
+<main id="main"><div id="wsPanel"></div></main>
+<div class="toast" id="toast">⭐</div>
+<script>
+const LESSON={"title": "過馬路小達人", "theme": "#E8735A", "worksheetTitle": "過馬路五口訣 練習單", "video": "crossing.mp4", "videoHint": "先看小雨怎麼過馬路，再來闖關！", "learnHint": "點卡片看看，小雨過馬路時做了哪五件事。", "endText": "你是過馬路小達人！", "cards": [{"pic": "pics/stop.jpg", "text": "停：走到路口，先在路邊停下來", "tip": "腳尖不要超過路邊。", "safe": true}, {"pic": "pics/look.jpg", "text": "看：看左邊、看右邊，再看一次左邊", "tip": "兩邊都沒有車，才可以走。", "safe": true}, {"pic": "pics/turn.jpg", "text": "轉：走的時候，頭也要轉一轉看車", "tip": "要轉彎的車，可能會開過來。", "safe": true}, {"pic": "pics/hand.jpg", "text": "揮：舉起手來", "tip": "我們個子小，把手舉高，開車的人比較容易看見。", "safe": true}, {"pic": "pics/go.jpg", "text": "動：在斑馬線上快步走過去", "tip": "路上不玩、不停下、不滑手機。", "safe": true}, {"pic": "pics/blink.jpg", "text": "小綠人在閃：還在路邊，就等下一個綠燈", "tip": "不要用跑的去搶時間。", "safe": true}], "activities": [{"type": "truefalse", "title": "對還是錯", "items": [{"pic": "pics/stop.jpg", "text": "要過馬路時，我先在路邊停下來。", "answer": true}, {"pic": "pics/dash.jpg", "text": "對面有同學叫我，我可以馬上跑過去。", "answer": false, "why": "先停下來，看清楚有沒有車再走。"}, {"pic": "pics/look.jpg", "text": "過馬路只要看一邊就夠了。", "answer": false, "why": "左邊、右邊都要看，最後再看一次左邊。"}, {"pic": "pics/hand.jpg", "text": "把手舉高，開車的人比較看得到我。", "answer": true}, {"pic": "pics/phone.jpg", "text": "走斑馬線時，可以一邊滑手機。", "answer": false, "why": "眼睛要看路、看車。"}, {"pic": "pics/blink.jpg", "text": "小綠人開始閃，我還在路邊，就等下一個綠燈。", "answer": true}]}, {"type": "choice", "title": "選選看", "items": [{"pic": "pics/stop.jpg", "q": "走到路口，第一件事要做什麼？", "options": ["停下來", "直接走", "舉手"], "answer": 0}, {"pic": "pics/look.jpg", "q": "要怎麼看有沒有車？", "options": ["先看左、再看右、再看一次左", "只看前面"], "answer": 0}, {"pic": "pics/go.jpg", "q": "過馬路要走在哪裡？", "options": ["斑馬線上", "兩台車中間"], "answer": 0}, {"pic": "pics/blink.jpg", "q": "小綠人一直閃，你還站在路邊，怎麼辦？", "options": ["停下來，等下一個綠燈", "用跑的衝過去"], "answer": 0}]}, {"type": "sort", "title": "分一分", "hint": "這樣做安全嗎？安全的拖到 ⭕，危險的拖到 ❌。", "bins": [{"label": "⭕ 安全", "color": "#3FA796"}, {"label": "❌ 危險", "color": "#D8463A"}], "items": [{"pic": "pics/stop.jpg", "text": "在路邊停下來等", "bin": 0}, {"pic": "pics/look.jpg", "text": "左右都看清楚", "bin": 0}, {"pic": "pics/hand.jpg", "text": "把手舉高", "bin": 0}, {"pic": "pics/go.jpg", "text": "走在斑馬線上", "bin": 0}, {"pic": "pics/dash.jpg", "text": "突然衝到馬路上", "bin": 1}, {"pic": "pics/phone.jpg", "text": "一邊走一邊滑手機", "bin": 1}, {"pic": "pics/ball.jpg", "text": "在馬路上踢球", "bin": 1}, {"pic": "pics/blinkrun.jpg", "text": "小綠人在閃還用跑的", "bin": 1}]}, {"type": "match", "title": "連連看", "hint": "把每張圖，連到對的口訣。", "pairs": [{"left": {"pic": "pics/stop.jpg"}, "right": {"text": "停：在路邊停一下"}}, {"left": {"pic": "pics/look.jpg"}, "right": {"text": "看：左右看清楚"}}, {"left": {"pic": "pics/turn.jpg"}, "right": {"text": "轉：轉頭注意車"}}, {"left": {"pic": "pics/hand.jpg"}, "right": {"text": "揮：把手舉高"}}, {"left": {"pic": "pics/go.jpg"}, "right": {"text": "動：快步走過去"}}]}, {"type": "place", "title": "口訣放回去", "hint": "把右邊的字卡，拖到圖片上方對的空白格。", "bg": "pics/board.jpg", "targets": [{"x": 0.0125, "y": 0.1735, "w": 0.3167, "h": 0.0735}, {"x": 0.3417, "y": 0.1735, "w": 0.3167, "h": 0.0735}, {"x": 0.6708, "y": 0.1735, "w": 0.3167, "h": 0.0735}, {"x": 0.0125, "y": 0.5786, "w": 0.3167, "h": 0.0735}, {"x": 0.3417, "y": 0.5786, "w": 0.3167, "h": 0.0735}], "tokens": [{"text": "停　路邊停一下", "target": 0}, {"text": "看　左右看清楚", "target": 1}, {"text": "轉　轉頭注意車", "target": 2}, {"text": "揮　把手舉高", "target": 3}, {"text": "動　快步過馬路", "target": 4}]}]};
+const $=s=>document.querySelector(s), el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.documentElement.style.setProperty('--theme',LESSON.theme||'#3FA796');
+$('#ttl').textContent=LESSON.title;document.title=LESSON.title;
+// ---------- 圖片 ----------
+function picHTML(p,cls='pic'){if(!p)return '';if(/^(data:|https?:|\.|\/)/.test(p)||/\.(png|jpe?g|svg|webp|gif)$/i.test(p))return `<img class="${cls}" src="${p}" alt="" draggable="false">`;
+  if(p.trim().startsWith('<svg'))return `<div class="${cls}" style="display:flex;align-items:center;justify-content:center">${p}</div>`;
+  return `<div class="emo">${esc(p)}</div>`;}
+// ---------- 聲音 ----------
+let AC;function beep(type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const now=AC.currentTime;
+  const seq=type==='ok'?[[659,0],[784,.09],[1047,.18]]:type==='no'?[[300,0],[220,.14]]:type==='win'?[[523,0],[659,.12],[784,.24],[1047,.36],[1319,.5]]:[[880,0]];
+  for(const [f,d] of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=type==='no'?'square':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+d);g.gain.exponentialRampToValueAtTime(.25,now+d+.02);g.gain.exponentialRampToValueAtTime(.0001,now+d+.3);o.connect(g).connect(AC.destination);o.start(now+d);o.stop(now+d+.32);}}catch(e){}}
+let autoVoice=true;
+function say(t){try{if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[⭕❌✅]/g,''));u.lang='zh-TW';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/zh[-_]TW/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/zh/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+$('#voiceBtn').onclick=()=>{autoVoice=!autoVoice;$('#voiceBtn').textContent='🔊 自動唸：'+(autoVoice?'開':'關');};
+let fs=1;$('#fsBtn').onclick=()=>{fs=fs>=1.3?1:fs+.15;document.documentElement.style.setProperty('--fs',fs);};
+const PRAISE=LESSON.praise||['答對了！好棒！','你真厲害！','太棒了！','完全正確！'];
+const RETRY=LESSON.retry||['再想一想喔！','差一點點，再試一次！','沒關係，再選一次！'];
+let stars=0;function star(n=1){stars+=n;$('#starN').textContent=stars;const t=$('#toast');t.textContent='⭐';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),500);}
+function confetti(){const c=['#E8735A','#3FA796','#EFAA32','#4A90D9','#C8507A'];for(let i=0;i<60;i++){const d=el('div','confetti');d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function sayBtn(text){const b=el('button','say','🔊');b.onclick=e=>{e.stopPropagation();say(text);};return b;}
+// ---------- 分頁 ----------
+const SECS=[];
+function addSec(id,label,build){const s=el('section','sec');s.id='sec_'+id;$('#main').insertBefore(s,$('#wsPanel'));
+  const b=el('button',null,label);b.onclick=()=>show(id);$('#nav').appendChild(b);SECS.push({id,label,s,b,build,built:false});}
+function show(id){$('#wsPanel').classList.remove('on');for(const x of SECS){const on=x.id===id;x.s.classList.toggle('on',on);x.b.classList.toggle('on',on);
+  if(on&&!x.built){x.build(x.s);x.built=true;}}window.scrollTo({top:0,behavior:'smooth'});}
+function markDone(id){const x=SECS.find(s=>s.id===id);if(x)x.b.classList.add('done');}
+function nextBtn(id){const i=SECS.findIndex(s=>s.id===id);const nx=SECS[i+1];const b=el('button','next',nx?`下一關：${nx.label} ➜`:'🏆 看我的成績');b.onclick=()=>nx?show(nx.id):show('end');return b;}
+function finish(id,box){markDone(id);beep('win');confetti();const d=el('div','done-box',`<div class="big">🎉</div><h2 style="justify-content:center">這一關完成了！</h2>`);d.appendChild(nextBtn(id));box.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'center'});if(autoVoice)say('這一關完成了！');}
+function head(sec,title,hint){const h=el('h2',null,esc(title));h.appendChild(sayBtn(title+'。'+(hint||'')));sec.appendChild(h);if(hint)sec.appendChild(el('p','hint',esc(hint)));if(autoVoice)setTimeout(()=>say(hint||title),300);}
+
+// ---------- 影片 ----------
+if(LESSON.video){addSec('video','🎬 看影片',sec=>{head(sec,'看影片',LESSON.videoHint||'先看影片，再來闖關！');const v=el('video');v.controls=true;v.src=LESSON.video;v.playsInline=true;sec.appendChild(v);sec.appendChild(nextBtn('video'));v.onended=()=>markDone('video');});}
+// ---------- 學一學 ----------
+if(LESSON.cards&&LESSON.cards.length){addSec('learn','📖 學一學',sec=>{head(sec,LESSON.learnTitle||'學一學',LESSON.learnHint||'點一下卡片，聽聽看、想想看。');
+  const g=el('div','grid');const seen=new Set();
+  LESSON.cards.forEach((c,i)=>{const d=el('div','lcard');d.innerHTML=(c.safe===true?'<span class="tag">⭕</span>':c.safe===false?'<span class="tag">❌</span>':'')+picHTML(c.pic)+`<div class="txt">${esc(c.text)}</div>`+(c.tip?`<div class="tip">💡 ${esc(c.tip)}</div>`:'');
+    d.onclick=()=>{d.classList.toggle('open');say(c.say||(c.text+'。'+(c.tip||'')));if(!seen.has(i)){seen.add(i);if(seen.size===LESSON.cards.length){markDone('learn');star();}}};g.appendChild(d);});
+  sec.appendChild(g);sec.appendChild(nextBtn('learn'));});}
+// ---------- 活動 ----------
+const ICON={choice:'🔤',truefalse:'⭕',sort:'🧺',match:'🔗',place:'📍'};
+(LESSON.activities||[]).forEach((A,ai)=>{const id='a'+ai;addSec(id,(ICON[A.type]||'✏️')+' '+(A.title||'練習'),sec=>BUILDERS[A.type](sec,A,id));});
+addSec('end','🏆 完成',sec=>{sec.innerHTML=`<div class="done-box"><div class="big">🏆</div><h2 style="justify-content:center">${esc(LESSON.endText||'你是小達人！')}</h2><p class="hint">你拿到了 <b id="endStars"></b> 顆星星！</p></div>`;
+  $('#endStars').textContent=stars;confetti();beep('win');if(autoVoice)say((LESSON.endText||'你是小達人！')+'你拿到了'+stars+'顆星星！');
+  const r=el('button','next','🔁 再玩一次');r.onclick=()=>location.reload();sec.appendChild(r);});
+const BUILDERS={
+ choice(sec,A,id){head(sec,A.title||'選選看',A.hint||'選出正確的答案。');let left=A.items.length;
+  (A.shuffle===false?A.items:shuffle(A.items)).forEach((it,qi)=>{const q=el('div','q');const h=el('div','qhead');h.appendChild(el('span',null,`${qi+1}. ${esc(it.q)}`));h.prepend(sayBtn(it.q+'。'+it.options.join('，還是，')));q.appendChild(h);
+    const body=el('div','qbody');body.innerHTML=it.pic?picHTML(it.pic):'';if(!it.pic)body.style.gridTemplateColumns='1fr';const os=el('div','opts');const fb=el('div','feedback');let done=false;
+    shuffle(it.options.map((o,k)=>({o,k}))).forEach(({o,k},n)=>{const b=el('button','opt',`<span class="n">${'ABCD'[n]}</span>${esc(o)}`);
+      b.onclick=()=>{if(done)return;if(k===it.answer){done=true;b.classList.add('right');beep('ok');star();const p=pick(PRAISE);fb.textContent='✅ '+p+(it.why?' '+it.why:'');fb.style.color='var(--ok)';say(p+(it.why||''));if(--left===0)finish(id,sec);}
+        else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');beep('no');const r=pick(RETRY);fb.textContent='🤔 '+r;fb.style.color='var(--no)';say(r);}};os.appendChild(b);});
+    body.appendChild(os);q.appendChild(body);q.appendChild(fb);sec.appendChild(q);});},
+ truefalse(sec,A,id){head(sec,A.title||'對還是錯',A.hint||'是對的就按 ⭕，是錯的就按 ❌。');let left=A.items.length;
+  (A.shuffle===false?A.items:shuffle(A.items)).forEach((it,qi)=>{const q=el('div','q');const h=el('div','qhead');h.appendChild(el('span',null,`${qi+1}. ${esc(it.text)}`));h.prepend(sayBtn(it.text));q.appendChild(h);
+    const body=el('div','qbody');body.innerHTML=it.pic?picHTML(it.pic):'';if(!it.pic)body.style.gridTemplateColumns='1fr';const box=el('div','tf');const fb=el('div','feedback');let done=false;
+    [[true,'⭕'],[false,'❌']].forEach(([v,lab])=>{const b=el('button','opt',lab);b.onclick=()=>{if(done)return;if(v===it.answer){done=true;b.classList.add('right');beep('ok');star();const p=pick(PRAISE);fb.textContent='✅ '+p+(it.why?' '+it.why:'');fb.style.color='var(--ok)';say(p+(it.why||''));if(--left===0)finish(id,sec);}
+      else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');beep('no');const r=pick(RETRY);fb.textContent='🤔 '+r;fb.style.color='var(--no)';say(r);}};box.appendChild(b);});
+    body.appendChild(box);q.appendChild(body);q.appendChild(fb);sec.appendChild(q);});},
+ sort(sec,A,id){head(sec,A.title||'分一分',A.hint||'把卡片拖到正確的籃子裡。也可以先點卡片，再點籃子。');
+  const pool=el('div','pool');const bins=el('div','bins');let left=A.items.length;let sel=null;
+  const binEls=A.bins.map((b,i)=>{const d=el('div','bin');d.innerHTML=`<h3 style="background:${b.color||['#3FA796','#D8463A','#4A90D9','#EFAA32'][i]}">${esc(b.label)}</h3><div class="in"></div>`;d.dataset.i=i;d.onclick=()=>{if(sel)drop(sel,i);};bins.appendChild(d);return d;});
+  function drop(chip,bi){const it=chip._it;if(it.bin===bi){binEls[bi].querySelector('.in').appendChild(chip);chip.classList.remove('sel');chip.onpointerdown=null;beep('ok');star();say(pick(PRAISE));sel=null;if(--left===0)finish(id,sec);}
+    else{chip.classList.remove('wrong');void chip.offsetWidth;chip.style.animation='shake .4s';setTimeout(()=>chip.style.animation='',400);beep('no');say(it.why||pick(RETRY));}}
+  shuffle(A.items).forEach(it=>{const c=el('div','chip',picHTML(it.pic)+`<div class="ct">${esc(it.text)}</div>`);c._it=it;pool.appendChild(c);
+    dragify(c,{onTap:()=>{if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');say(it.text);},targets:()=>binEls,onDrop:(t)=>drop(c,+t.dataset.i)});});
+  sec.appendChild(pool);sec.appendChild(bins);},
+ match(sec,A,id){head(sec,A.title||'連連看',A.hint||'從左邊拉一條線到右邊配對。也可以先點左邊，再點右邊。');
+  const wrap=el('div','match');const L=el('div','mcol L'),R=el('div','mcol R');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('lines');
+  wrap.appendChild(L);wrap.appendChild(el('div'));wrap.appendChild(R);wrap.appendChild(svg);sec.appendChild(wrap);
+  const pairs=A.pairs.map((p,i)=>({...p,i}));let left=pairs.length,selL=null;const done=new Set();
+  const mk=(side,p)=>{const s=side==='L'?p.left:p.right;const d=el('div','mitem',picHTML(s.pic)+`<div class="mt">${esc(s.text||'')}</div><span class="dot"></span>`);d._i=p.i;d._side=side;return d;};
+  const Ls=shuffle(pairs).map(p=>{const d=mk('L',p);L.appendChild(d);return d;}),Rs=shuffle(pairs).map(p=>{const d=mk('R',p);R.appendChild(d);return d;});
+  const pt=(d,side)=>{const a=wrap.getBoundingClientRect(),b=d.getBoundingClientRect();return [side==='L'?b.right-a.left:b.left-a.left,b.top-a.top+b.height/2];};
+  function line(a,b,col,cls){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke',col);l.setAttribute('stroke-width',7);l.setAttribute('stroke-linecap','round');if(cls)l.classList.add(cls);svg.appendChild(l);return l;}
+  function redraw(){svg.querySelectorAll('.fixed').forEach(x=>x.remove());for(const i of done){line(pt(Ls.find(d=>d._i===i),'L'),pt(Rs.find(d=>d._i===i),'R'),'#3FA796','fixed');}}
+  window.addEventListener('resize',redraw);
+  function tryPair(l,r){if(!l||!r||done.has(l._i))return;if(l._i===r._i){done.add(l._i);l.classList.add('ok');r.classList.add('ok');l.classList.remove('sel');redraw();beep('ok');star();say(pick(PRAISE));selL=null;if(--left===0)finish(id,sec);}
+    else{[l,r].forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad');});beep('no');say(pick(RETRY));}}
+  Ls.forEach(d=>{let tmp=null;d.onpointerdown=e=>{if(done.has(d._i))return;e.preventDefault();d.setPointerCapture(e.pointerId);if(selL)selL.classList.remove('sel');selL=d;d.classList.add('sel');
+      const a=pt(d,'L');tmp=line(a,a,'#EFAA32');const mv=ev=>{const w=wrap.getBoundingClientRect();tmp.setAttribute('x2',ev.clientX-w.left);tmp.setAttribute('y2',ev.clientY-w.top);};
+      d.onpointermove=mv;d.onpointerup=ev=>{d.onpointermove=null;tmp.remove();const t=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.classList&&x.classList.contains('mitem')&&x._side==='R');if(t)tryPair(d,t);else{const s=d.querySelector('.mt').textContent;say(s);}};};});
+  Rs.forEach(d=>d.onclick=()=>{if(selL)tryPair(selL,d);else say(d.querySelector('.mt').textContent);});},
+ place(sec,A,id){head(sec,A.title||'放到正確位置',A.hint||'把右邊的卡片拖到圖上正確的位置。');
+  const wrap=el('div','place');const st=el('div','stage',picHTML(A.bg).replace('class="pic"',''));const tk=el('div','tokens');wrap.appendChild(st);wrap.appendChild(tk);sec.appendChild(wrap);
+  let left=A.tokens.length,sel=null;
+  const zones=A.targets.map((z,i)=>{const d=el('div','zone',z.showLabel?esc(z.label):'');Object.assign(d.style,{left:z.x*100+'%',top:z.y*100+'%',width:z.w*100+'%',height:z.h*100+'%'});d.dataset.i=i;d.onclick=()=>{if(sel)drop(sel,i);};st.appendChild(d);return d;});
+  function drop(chip,zi){const it=chip._it;if(it.target===zi){const z=zones[zi];z.classList.add('filled');z.innerHTML=`<b style="font-size:calc(18px*var(--fs));padding:4px;text-align:center">${esc(it.text)}</b>`;chip.remove();beep('ok');star();say(pick(PRAISE)+(it.why||''));sel=null;if(--left===0)finish(id,sec);}
+    else{chip.style.animation='shake .4s';setTimeout(()=>chip.style.animation='',400);beep('no');say(pick(RETRY));}}
+  shuffle(A.tokens).forEach(it=>{const c=el('div','chip',(it.pic?picHTML(it.pic):'')+`<div class="ct">${esc(it.text)}</div>`);c._it=it;tk.appendChild(c);
+    dragify(c,{onTap:()=>{if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');say(it.text);},targets:()=>zones.filter(z=>!z.classList.contains('filled')),onDrop:t=>drop(c,+t.dataset.i)});});},
+};
+// ---------- 拖曳（滑鼠、觸控都可以） ----------
+function dragify(c,{onTap,targets,onDrop}){
+  c.onpointerdown=e=>{e.preventDefault();const r=c.getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;let ghost=null,moved=false,over=null;
+    const sx=e.clientX,sy=e.clientY;c.setPointerCapture(e.pointerId);
+    c.onpointermove=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
+      if(!moved){moved=true;ghost=c.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.3;}
+      ghost.style.left=ev.clientX-ox+'px';ghost.style.top=ev.clientY-oy+'px';
+      const t=targets().find(z=>{const b=z.getBoundingClientRect();return ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom;});
+      if(over&&over!==t)over.classList.remove('over');over=t;if(t)t.classList.add('over');};
+    c.onpointerup=ev=>{c.onpointermove=null;c.onpointerup=null;if(ghost)ghost.remove();c.style.opacity='';if(over)over.classList.remove('over');
+      if(!moved){onTap&&onTap();return;}if(over)onDrop(over);};};
+}
+
+// =================== 作業單 ===================
+const WS_LABEL={choice:'選選看（圈出正確答案）',truefalse:'對還是錯（對的圈 ⭕，錯的圈 ❌）',sort:'分一分（把號碼寫進正確的框框）',match:'連連看（用線連起來）',place:'放到正確位置（把代號寫進框框）'};
+function buildWsPanel(){const P=$('#wsPanel');P.innerHTML='';
+  const ctl=el('div','wsctl');
+  ctl.innerHTML=`<b>🖨 作業單設定</b>
+   <label>姓名欄 <input type="checkbox" id="wsName" checked></label>
+   <label>打亂順序 <input type="checkbox" id="wsShuf" checked></label>
+   <label>附答案頁 <input type="checkbox" id="wsKey" checked></label>
+   <label>字體 <select id="wsFs"><option value="1">標準</option><option value="1.2" selected>大</option><option value="1.4">特大</option></select></label>
+   <label>楷書 <input type="checkbox" id="wsKai"></label>
+   <span id="wsActs" style="display:flex;gap:14px;flex-wrap:wrap"></span>
+   <button class="hbtn" id="wsGen">🔄 重新出題</button><button class="hbtn" id="wsPrint" style="background:var(--warn)">🖨 列印／存成 PDF</button>`;
+  P.appendChild(ctl);const out=el('div');out.id='wsOut';P.appendChild(out);
+  (LESSON.activities||[]).forEach((A,i)=>{const n=A.items?A.items.length:A.pairs?A.pairs.length:A.tokens.length;
+    const s=el('label',null,`<input type="checkbox" data-a="${i}" checked> ${esc(A.title||A.type)} <select data-n="${i}">${Array.from({length:n},(_,k)=>`<option ${k+1===n?'selected':''}>${k+1}</option>`).join('')}</select>題`);$('#wsActs',ctl);ctl.querySelector('#wsActs').appendChild(s);});
+  ctl.querySelectorAll('input,select').forEach(x=>x.onchange=genWs);$('#wsGen').onclick=genWs;$('#wsPrint').onclick=()=>{let inFrame=false;try{inFrame=window.self!==window.top;}catch(e){inFrame=true;}if(inFrame){let m=$('#wsMsg');if(!m){m=el('div','noprint');m.id='wsMsg';m.style.cssText='background:#FFF4D6;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:18px;font-weight:700';$('#wsPanel').insertBefore(m,$('#wsOut'));}m.textContent='這個頁面不能直接列印。請用老師拿到的「網頁檔（.html）」在 Chrome 或 Edge 開啟，再按這個按鈕列印或存成 PDF。';return;}window.print();};genWs();}
+function genWs(){const out=$('#wsOut');out.innerHTML='';const shuf=$('#wsShuf').checked;const fsv=$('#wsFs').value;
+  const acts=[...document.querySelectorAll('#wsActs input[data-a]')].filter(x=>x.checked).map(x=>{const i=+x.dataset.a;return {A:LESSON.activities[i],n:+document.querySelector(`#wsActs select[data-n="${i}"]`).value};});
+  const plan=acts.map(({A,n})=>{const sh=a=>shuf?shuffle(a):[...a];
+    if(A.type==='choice'||A.type==='truefalse')return {A,items:sh(A.items).slice(0,n).map(it=>({...it,ord:A.type==='choice'?(shuf?shuffle(it.options.map((o,k)=>k)):it.options.map((o,k)=>k)):null}))};
+    if(A.type==='sort')return {A,items:sh(A.items).slice(0,n)};
+    if(A.type==='match'){const ps=sh(A.pairs.map((p,i)=>({...p,i}))).slice(0,n);return {A,pairs:ps,right:shuffle(ps)};}
+    if(A.type==='place'){const tk=sh(A.tokens.map((t,i)=>({...t,i}))).slice(0,n);return {A,tokens:tk};}});
+  const render=(key)=>{const sh=el('div','sheet'+($('#wsKai').checked?' kai':''));sh.style.setProperty('--wfs',fsv);
+    sh.innerHTML=(key?'<div class="key">答案</div>':'')+`<h1>${esc(LESSON.worksheetTitle||LESSON.title)}</h1>`+($('#wsName').checked?`<div class="who"><span>姓名：<span class="wline"></span></span><span>日期：<span class="wline"></span></span><span>⭐ <span class="wline" style="min-width:16mm"></span></span></div>`:'');
+    let qn=0;
+    for(const P of plan){const A=P.A;qn++;let h=`<h3>${'一二三四五六七八九十'[qn-1]||qn}、${esc(A.title||'')}<span style="font-weight:400;font-size:12pt">　${WS_LABEL[A.type]}</span></h3>`;
+      if(A.type==='choice')P.items.forEach((it,k)=>{h+=`<div class="wq">${it.pic?picHTML(it.pic,''):'<div></div>'}<div><div class="wtxt">${k+1}. ${esc(it.q)}</div><div class="wopts">${it.ord.map((oi,n)=>`<span><span class="circ ${key&&oi===it.answer?'ans':''}">${'ABCD'[n]}</span> ${esc(it.options[oi])}</span>`).join('')}</div></div></div>`;});
+      if(A.type==='truefalse')P.items.forEach((it,k)=>{h+=`<div class="wq">${it.pic?picHTML(it.pic,''):'<div></div>'}<div><div class="wtxt">${k+1}. ${esc(it.text)}</div><div class="wopts" style="font-size:22pt"><span class="circ ${key&&it.answer?'ans':''}" style="font-size:22pt">⭕</span><span class="circ ${key&&!it.answer?'ans':''}" style="font-size:22pt">❌</span></div></div></div>`;});
+      if(A.type==='sort'){h+=`<div class="wsort">${P.items.map((it,k)=>`<div class="it"><div class="num">${k+1}</div>${picHTML(it.pic,'')}<div class="wtxt" style="font-size:calc(13pt*var(--wfs,1))">${esc(it.text)}</div></div>`).join('')}</div>`;
+        h+=`<div class="wbins" style="grid-template-columns:repeat(${A.bins.length},1fr)">${A.bins.map((b,bi)=>`<div><b>${esc(b.label)}</b>${key?`<span class="ans">${P.items.map((it,k)=>it.bin===bi?k+1:null).filter(x=>x).join('、')}</span>`:''}</div>`).join('')}</div>`;}
+      if(A.type==='match'){h+=`<div class="wmatch">`;P.pairs.forEach((p,k)=>{const r=P.right[k];const ri=P.right.findIndex(x=>x.i===p.i);
+        h+=`<div class="l">${esc(p.left.text||'')}${p.left.pic?picHTML(p.left.pic,''):''}<span class="d"></span></div><div style="text-align:center">${key?`<span class="ans">→ ${'ㄅㄆㄇㄈㄉㄊㄋㄌ'[ri]}</span>`:''}</div><div class="r"><span class="d"></span><b>${'ㄅㄆㄇㄈㄉㄊㄋㄌ'[k]}</b>${r.right.pic?picHTML(r.right.pic,''):''}${esc(r.right.text||'')}</div>`;});h+=`</div>`;}
+      if(A.type==='place'){const zs=A.targets.map((z,zi)=>{const tok=P.tokens.find(t=>t.target===zi);if(!tok)return '';const letter='ABCDEFGH'[P.tokens.indexOf(tok)];
+          return `<div class="z" style="left:${z.x*100}%;top:${z.y*100}%;width:${z.w*100}%;height:${z.h*100}%">${key?`<span class="ans">${letter}</span>`:''}</div>`;}).join('');
+        h+=`<div class="wplace">${picHTML(A.bg,'')}${zs}</div><div class="wtok">${P.tokens.map((t,k)=>`<span><b>${'ABCDEFGH'[k]}</b>　${esc(t.text)}</span>`).join('')}</div>`;}
+      sh.insertAdjacentHTML('beforeend',h);}
+    return sh;};
+  out.appendChild(render(false));if($('#wsKey').checked)out.appendChild(render(true));}
+$('#wsBtn').onclick=()=>{for(const x of SECS){x.s.classList.remove('on');x.b.classList.remove('on');}const P=$('#wsPanel');if(!P.dataset.built){buildWsPanel();P.dataset.built=1;}P.classList.add('on');};
+// 開始
+show(SECS[0].id);
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+<a href="<?= getUrl() ?>?page=topics" target="_top"
+   style="display:inline-block;margin:10px;padding:10px 16px;background:#dfefff;
+          border-radius:8px;text-decoration:none;color:#333;font-size:20px;">
+  ⬅ 回主題資料夾
+</a>
+</html>
